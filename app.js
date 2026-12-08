@@ -94,9 +94,9 @@
   }
   function card(i) {
     var sold = i.status === 'sold', c = el('div', { className: 'card' });
-    c.append(el('strong', { textContent: i.name }),
+    c.append(el('div', { className: 'top' }, el('strong', { textContent: i.name }), el('span', { className: 'pill' + (sold ? ' sold' : ''), textContent: money(n(sold ? i.soldPrice : i.listPrice)) })),
       el('div', { className: 'mut', textContent: [i.brand, i.size, 'paid ' + money(n(i.cost)), sold ? 'sold ' + i.soldDate : 'listed ' + (i.listedDate || '')].filter(Boolean).join(' · ') }),
-      el('div', { textContent: sold ? 'Sold ' + money(n(i.soldPrice)) + ' · seller ' + money(cut(i)) + (owner() ? ' · you keep ' + money(net(i) - cut(i)) : '') : 'Listed at ' + money(n(i.listPrice)) }));
+      el('div', { textContent: sold ? (owner() ? 'Seller ' + money(cut(i)) + ' · you keep ' + money(net(i) - cut(i)) : 'You earned ' + money(cut(i))) : '' }));
     function now() { return S.items.find(function (x) { return x.id === i.id; }) || i; }
     if (open && open.id === i.id) {
       if (open.mode === 'sell') c.append(form(soldFields(i), 'Save sale', function (d) { put('Items', Object.assign({}, now(), d, { status: 'sold' })); }));
